@@ -1,8 +1,46 @@
 @import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.animate-slide {
+  animation: slideIn 0.7s ease-out forwards;
+}
+
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+}
+
+@layer utilities {
+  .animate-slide {
+    animation: slideIn 0.6s ease-out forwards;
+    opacity: 0; /* before animate */
+  }
+
+  @keyframes slideIn {
+    0% {
+      transform: translateX(40px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @theme inline {
@@ -14,7 +52,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #55eec0b7;
     --foreground: #ededed;
   }
 }
@@ -24,3 +62,23 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ⭐ Animasi muncul bintang */
+@keyframes starPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-star {
+  animation: starPop 0.6s ease forwards;
+}
+
